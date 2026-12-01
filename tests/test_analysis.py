@@ -194,7 +194,7 @@ class TestAnalysis:
         overall_file = sample_folder / f"overall.{sample_id}.json"
         metadata_file = sample_folder / f"metadata.{sample_id}.json"
 
-        # Convert the data to cycles.*.json and full.*.h5 and read the data
+        # Convert the data to cycles.*.json and full.*.parquet and read the data
         convert_all_mprs()
         analyse_sample(sample_id)
 

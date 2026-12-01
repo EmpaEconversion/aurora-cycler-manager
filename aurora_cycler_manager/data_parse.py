@@ -41,7 +41,7 @@ def read_cycling(file: str | Path) -> pl.DataFrame:
             return bdf_to_aurora(df)
         return df.cast({k: v for k, v in aurora_dtypes.items() if k in df.columns}, strict=False)
     if file.suffix == ".h5":
-        df = pl.DataFrame(pd.read_hdf(file))
+        df = pl.DataFrame(pd.read_hdf(file, allow_pickle=False))
         return df.cast({k: v for k, v in aurora_dtypes.items() if k in df.columns}, strict=False)
     msg = f"Unsupported file format {file.suffix}"
     raise ValueError(msg)
