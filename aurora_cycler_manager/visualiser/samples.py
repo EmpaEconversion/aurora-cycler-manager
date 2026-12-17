@@ -208,6 +208,7 @@ samples_layout = html.Div(
                 ),
                 dmc.SplitterPane(
                     id="samples-graphs",
+                    style={"overflow": "hidden"},
                     defaultSize=80,
                     min=50,
                     children=dmc.Splitter(
@@ -219,10 +220,12 @@ samples_layout = html.Div(
                             dmc.SplitterPane(
                                 time_graph,
                                 id="samples-top-graph",
+                                style={"overflow": "hidden"},
                                 defaultSize=50,
                             ),
                             dmc.SplitterPane(
                                 id="samples-bottom-graphs",
+                                style={"overflow": "hidden"},
                                 defaultSize=50,
                                 children=dmc.Splitter(
                                     id="samples-bottom-graph-group",
@@ -233,11 +236,13 @@ samples_layout = html.Div(
                                         dmc.SplitterPane(
                                             cycles_graph,
                                             id="samples-bottom-left-graph",
+                                            style={"overflow": "hidden"},
                                             defaultSize=50,
                                         ),
                                         dmc.SplitterPane(
                                             one_cycle_graph,
                                             id="samples-bottom-right-graph",
+                                            style={"overflow": "hidden"},
                                             defaultSize=50,
                                         ),
                                     ],

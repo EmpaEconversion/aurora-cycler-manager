@@ -292,6 +292,7 @@ batches_layout = html.Div(
                 ),
                 dmc.SplitterPane(
                     id="batches-graphs",
+                    style={"overflow": "hidden"},
                     defaultSize=80,
                     min=50,
                     children=dmc.Splitter(
@@ -303,10 +304,12 @@ batches_layout = html.Div(
                             dmc.SplitterPane(
                                 batch_cycle_graph,
                                 id="batches-top-graph",
+                                style={"overflow": "hidden"},
                                 defaultSize=50,
                             ),
                             dmc.SplitterPane(
                                 id="batches-bottom-graphs",
+                                style={"overflow": "hidden"},
                                 defaultSize=50,
                                 children=dmc.Splitter(
                                     id="batches-bottom-graph-group",
@@ -317,11 +320,13 @@ batches_layout = html.Div(
                                         dmc.SplitterPane(
                                             batch_correlation_map,
                                             id="batches-bottom-left-graph",
+                                            style={"overflow": "hidden"},
                                             defaultSize=50,
                                         ),
                                         dmc.SplitterPane(
                                             batch_correlation_graph,
                                             id="batches-bottom-right-graph",
+                                            style={"overflow": "hidden"},
                                             defaultSize=50,
                                         ),
                                     ],
