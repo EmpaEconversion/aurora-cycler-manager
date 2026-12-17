@@ -8,11 +8,11 @@ import numpy as np
 import plotly.graph_objs as go
 import polars as pl
 from dash import Dash, Input, Output, State, dcc, html
-from dash_resizable_panels import Panel, PanelGroup, PanelResizeHandle
 
 from aurora_cycler_manager.analysis import calc_dqdv
 from aurora_cycler_manager.config import get_config
 from aurora_cycler_manager.visualiser.data_cache import get_cycling_frame, get_frame, get_summary, prefetch
+from aurora_cycler_manager.visualiser.funcs import SPLITTER_PROPS
 
 CONFIG = get_config()
 logger = logging.getLogger(__name__)
@@ -193,60 +193,63 @@ samples_layout = html.Div(
             id="samples-data-store",
             data={"samples": [], "compressed": True, "metadata": {}},
         ),
-        PanelGroup(
+        dmc.Splitter(
             id="samples-panel-group",
-            direction="horizontal",
-            style={"height": "100%"},
+            orientation="horizontal",
+            h="100%",
+            **SPLITTER_PROPS,
             children=[
-                Panel(
+                dmc.SplitterPane(
                     id="samples-menu",
                     children=samples_menu,
-                    defaultSizePercentage=20,
+                    defaultSize=20,
+                    min=10,
                     collapsible=True,
                 ),
-                PanelResizeHandle(
-                    html.Div(className="resize-handle-horizontal"),
-                ),
-                Panel(
+                dmc.SplitterPane(
                     id="samples-graphs",
-                    minSizePercentage=50,
-                    children=[
-                        PanelGroup(
-                            id="samples-graph-group",
-                            direction="vertical",
-                            children=[
-                                Panel(
-                                    time_graph,
-                                    id="samples-top-graph",
-                                ),
-                                PanelResizeHandle(
-                                    html.Div(className="resize-handle-vertical"),
-                                ),
-                                Panel(
-                                    id="samples-bottom-graphs",
+                    style={"overflow": "hidden"},
+                    defaultSize=80,
+                    min=50,
+                    children=dmc.Splitter(
+                        id="samples-graph-group",
+                        orientation="vertical",
+                        h="100%",
+                        **SPLITTER_PROPS,
+                        children=[
+                            dmc.SplitterPane(
+                                time_graph,
+                                id="samples-top-graph",
+                                style={"overflow": "hidden"},
+                                defaultSize=50,
+                            ),
+                            dmc.SplitterPane(
+                                id="samples-bottom-graphs",
+                                style={"overflow": "hidden"},
+                                defaultSize=50,
+                                children=dmc.Splitter(
+                                    id="samples-bottom-graph-group",
+                                    orientation="horizontal",
+                                    h="100%",
+                                    **SPLITTER_PROPS,
                                     children=[
-                                        PanelGroup(
-                                            id="samples-bottom-graph-group",
-                                            direction="horizontal",
-                                            children=[
-                                                Panel(
-                                                    cycles_graph,
-                                                    id="samples-bottom-left-graph",
-                                                ),
-                                                PanelResizeHandle(
-                                                    html.Div(className="resize-handle-horizontal"),
-                                                ),
-                                                Panel(
-                                                    one_cycle_graph,
-                                                    id="samples-bottom-right-graph",
-                                                ),
-                                            ],
+                                        dmc.SplitterPane(
+                                            cycles_graph,
+                                            id="samples-bottom-left-graph",
+                                            style={"overflow": "hidden"},
+                                            defaultSize=50,
+                                        ),
+                                        dmc.SplitterPane(
+                                            one_cycle_graph,
+                                            id="samples-bottom-right-graph",
+                                            style={"overflow": "hidden"},
+                                            defaultSize=50,
                                         ),
                                     ],
                                 ),
-                            ],
-                        ),
-                    ],
+                            ),
+                        ],
+                    ),
                 ),
             ],
         ),
