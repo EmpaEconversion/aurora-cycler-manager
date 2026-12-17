@@ -25,7 +25,6 @@ dependencies = [
     "dash_ag_grid>=35.2.0",
     "dash_bootstrap_components>=2.0.3",
     "dash_mantine_components>=3.1.0",
-    "dash_resizable_panels>=0.1.0",
     "defusedxml>=0.7.1",
     "cryptography>=50.0.0",
     "fastnda>=1.1.0",

@@ -10,6 +10,9 @@ ArrayLike = list | np.ndarray | pd.Series
 
 CONFIG = get_config()
 
+# Property dict for mantine splitters in graph tabs
+SPLITTER_PROPS = {"withHandle": False, "lineSize": 4, "handleColor": "rgba(125, 125, 125, 0.15)"}
+
 
 def make_pipelines_comparable(pipelines: list[str | None]) -> list[str | None]:
     """Convert pipelines string to a comparable format.

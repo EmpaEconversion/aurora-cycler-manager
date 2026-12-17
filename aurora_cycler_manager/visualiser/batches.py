@@ -11,12 +11,11 @@ import plotly.graph_objs as go
 from dash import Dash, Input, Output, State, dcc, html
 from dash import callback_context as ctx
 from dash.exceptions import PreventUpdate
-from dash_resizable_panels import Panel, PanelGroup, PanelResizeHandle
 from plotly.colors import hex_to_rgb, label_rgb, sample_colorscale
 
 from aurora_cycler_manager.config import get_config
 from aurora_cycler_manager.visualiser.data_cache import get_frame, get_summary, prefetch
-from aurora_cycler_manager.visualiser.funcs import correlation_matrix
+from aurora_cycler_manager.visualiser.funcs import SPLITTER_PROPS, correlation_matrix
 
 CONFIG = get_config()
 
@@ -278,57 +277,58 @@ batches_layout = html.Div(
     children=[
         dcc.Store(id="batches-data-store", data={}),
         dcc.Store(id="trace-style-store", data={}),
-        PanelGroup(
+        dmc.Splitter(
             id="batches-panel-group",
-            direction="horizontal",
+            orientation="horizontal",
+            h="100%",
+            **SPLITTER_PROPS,
             children=[
-                Panel(
+                dmc.SplitterPane(
                     id="batches-menu",
                     children=batches_menu,
-                    defaultSizePercentage=20,
+                    defaultSize=20,
+                    min=10,
                     collapsible=True,
                 ),
-                PanelResizeHandle(html.Div(className="resize-handle-horizontal")),
-                Panel(
-                    id="graphs",
-                    minSizePercentage=50,
-                    children=[
-                        PanelGroup(
-                            id="graph group",
-                            direction="vertical",
-                            children=[
-                                Panel(
-                                    batch_cycle_graph,
-                                    id="top graph",
-                                ),
-                                PanelResizeHandle(
-                                    html.Div(className="resize-handle-vertical"),
-                                ),
-                                Panel(
-                                    id="bottom graphs",
+                dmc.SplitterPane(
+                    id="batches-graphs",
+                    defaultSize=80,
+                    min=50,
+                    children=dmc.Splitter(
+                        id="batches-graph-group",
+                        orientation="vertical",
+                        h="100%",
+                        **SPLITTER_PROPS,
+                        children=[
+                            dmc.SplitterPane(
+                                batch_cycle_graph,
+                                id="batches-top-graph",
+                                defaultSize=50,
+                            ),
+                            dmc.SplitterPane(
+                                id="batches-bottom-graphs",
+                                defaultSize=50,
+                                children=dmc.Splitter(
+                                    id="batches-bottom-graph-group",
+                                    orientation="horizontal",
+                                    h="100%",
+                                    **SPLITTER_PROPS,
                                     children=[
-                                        PanelGroup(
-                                            id="bottom graph group",
-                                            direction="horizontal",
-                                            children=[
-                                                Panel(
-                                                    batch_correlation_map,
-                                                    id="bottom left graph",
-                                                ),
-                                                PanelResizeHandle(
-                                                    html.Div(className="resize-handle-horizontal"),
-                                                ),
-                                                Panel(
-                                                    batch_correlation_graph,
-                                                    id="bottom right graph",
-                                                ),
-                                            ],
+                                        dmc.SplitterPane(
+                                            batch_correlation_map,
+                                            id="batches-bottom-left-graph",
+                                            defaultSize=50,
+                                        ),
+                                        dmc.SplitterPane(
+                                            batch_correlation_graph,
+                                            id="batches-bottom-right-graph",
+                                            defaultSize=50,
                                         ),
                                     ],
                                 ),
-                            ],
-                        ),
-                    ],
+                            ),
+                        ],
+                    ),
                 ),
             ],
         ),

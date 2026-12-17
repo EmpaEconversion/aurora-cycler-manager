@@ -29,7 +29,6 @@ dependencies = [
     { name = "dash-ag-grid" },
     { name = "dash-bootstrap-components" },
     { name = "dash-mantine-components" },
-    { name = "dash-resizable-panels" },
     { name = "defusedxml" },
     { name = "fastnda" },
     { name = "flask" },
@@ -90,7 +89,6 @@ requires-dist = [
     { name = "dash-ag-grid", specifier = ">=35.2.0" },
     { name = "dash-bootstrap-components", specifier = ">=2.0.3" },
     { name = "dash-mantine-components", specifier = ">=3.1.0" },
-    { name = "dash-resizable-panels", specifier = ">=0.1.0" },
     { name = "defusedxml", specifier = ">=0.7.1" },
     { name = "fastnda", specifier = ">=1.1.0" },
     { name = "flask", specifier = ">=3.1.3" },
@@ -601,15 +599,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/a4/60/cac0d574b3d28a5858f7a5c5ff4a38b094efd41095f893742bcce12a4eca/dash_mantine_components-3.1.0.tar.gz", hash = "sha256:399461b56592b05ce56482dec7a20f01dd2ec219836b90d9ca3177df97be787e", size = 1190156, upload-time = "2026-12-08T13:46:51.506Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ad/e4/db22bce27871b7b2e2a47c6a92fac61f736cea05cba66e6703ef06238d32/dash_mantine_components-3.1.0-py3-none-any.whl", hash = "sha256:3dc78f220fcaad6c5eedfbd0caa6a52a9acf78a54463f099e9d92a75774d9d20", size = 1689497, upload-time = "2026-12-08T13:46:48.62Z" },
-]
-
-[[package]]
-name = "dash-resizable-panels"
-version = "0.1.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/f0/ca/028f85bcb268db70828c9fb2752759af88a724ea856e02b4dbef639b6bce/dash_resizable_panels-0.1.0.tar.gz", hash = "sha256:e93243052168e8ba21fe09e5ffd7a0366de21aeab694122e2365ef156e2f8a57", size = 46700, upload-time = "2023-12-01T00:29:57.073Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a0/73/dc150294a694b947ed93918d3c8b5101ba945617bc4a2a4ef465a25bf20d/dash_resizable_panels-0.1.0-py3-none-any.whl", hash = "sha256:d13a2ab809415c132266698bc4f0f22221f2202fa2c37bd1b6fce7158f334636", size = 48588, upload-time = "2023-12-01T00:29:50.315Z" },
 ]
 
 [[package]]
