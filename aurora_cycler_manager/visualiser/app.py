@@ -39,7 +39,7 @@ cache = diskcache.Cache("./cache")
 background_callback_manager = DiskcacheManager(cache)
 
 # Define app and layout
-external_stylesheets = [dbc.icons.BOOTSTRAP, dmc.styles.NOTIFICATIONS, "/assets/style.css"]
+external_stylesheets = [dbc.icons.BOOTSTRAP, dmc.styles.NOTIFICATIONS, "/assets/styles.css"]
 dmc.add_figure_templates()
 app = Dash(
     __name__,
