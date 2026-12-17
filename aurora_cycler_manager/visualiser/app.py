@@ -32,7 +32,7 @@ from aurora_cycler_manager.visualiser.samples import register_samples_callbacks,
 logger = logging.getLogger(__name__)
 
 # Need to set this for Mantine notifications to work
-_dash_renderer._set_react_version("18.2.0")  # noqa: SLF001
+_dash_renderer._set_react_version("19.2.4")  # noqa: SLF001
 
 # Setup cache for long callbacks
 cache = diskcache.Cache("./cache")
